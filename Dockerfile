@@ -1,10 +1,10 @@
 # Build Stage
-FROM node:22-alpine AS build
+FROM node:22.23.4-alpine AS build
 WORKDIR /app
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
 COPY . .
-#RUN yarn build --mode staging
+# RUN yarn build --mode staging
 RUN yarn build
 
 # Production Stage
